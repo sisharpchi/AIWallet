@@ -13,6 +13,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AIWallet.Infrastructure", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AIWallet.Application", "src\AIWallet.Application\AIWallet.Application.csproj", "{1C64DFFA-11CC-48E4-8544-0C69A6FFF4E2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AIWallet.Contract", "src\AIWallet.Contract\AIWallet.Contract.csproj", "{68D15432-5552-4FF1-8BA9-B2221FF900EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AIWallet.Shared", "src\AIWallet.Shared\AIWallet.Shared.csproj", "{42620C5E-DE73-4C1C-A29D-1A322E8CA600}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -35,6 +39,14 @@ Global
 		{1C64DFFA-11CC-48E4-8544-0C69A6FFF4E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1C64DFFA-11CC-48E4-8544-0C69A6FFF4E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1C64DFFA-11CC-48E4-8544-0C69A6FFF4E2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{68D15432-5552-4FF1-8BA9-B2221FF900EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{68D15432-5552-4FF1-8BA9-B2221FF900EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{68D15432-5552-4FF1-8BA9-B2221FF900EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{68D15432-5552-4FF1-8BA9-B2221FF900EE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{42620C5E-DE73-4C1C-A29D-1A322E8CA600}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42620C5E-DE73-4C1C-A29D-1A322E8CA600}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42620C5E-DE73-4C1C-A29D-1A322E8CA600}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42620C5E-DE73-4C1C-A29D-1A322E8CA600}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -44,6 +56,8 @@ Global
 		{AF73E60E-36DD-49D9-BE11-20C7BCF89BF4} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{FECFB1C6-CEF4-433D-9F40-AA7DF3AD6B4B} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{1C64DFFA-11CC-48E4-8544-0C69A6FFF4E2} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{68D15432-5552-4FF1-8BA9-B2221FF900EE} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{42620C5E-DE73-4C1C-A29D-1A322E8CA600} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D14CEE9E-8855-4083-8A2F-3B296D6864DC}

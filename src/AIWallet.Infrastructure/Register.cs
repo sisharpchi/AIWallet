@@ -9,7 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace AIWallet.Infrastructure;
 
-public static class Registrar
+public static class Register
 {
     public static IServiceCollection AddInfrastructureLayer(
         this IServiceCollection services)

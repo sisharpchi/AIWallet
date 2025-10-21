@@ -9,54 +9,45 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection RegisterOpenIddict(this IServiceCollection services)
     {
         services.AddOpenIddict()
-                  // Register the OpenIddict core components.
-                  .AddCore(options =>
-                  {
-                      // Configure OpenIddict to use the Entity Framework Core stores and models.
-                      // Note: call ReplaceDefaultEntities() to replace the default OpenIddict entities.
-                      options.UseEntityFrameworkCore()
-                             .UseDbContext<MainDbContext>()
-                             .ReplaceDefaultEntities<OpenIdApplication, OpenIdAuthorization, OpenIdScope, OpenIdToken, long>();
+            .AddCore(options =>
+            {
+                options.UseEntityFrameworkCore()
+                       .UseDbContext<MainDbContext>()
+                       .ReplaceDefaultEntities<OpenIdApplication, OpenIdAuthorization, OpenIdScope, OpenIdToken, long>();
+            })
 
-                      // Enable Quartz.NET integration.
-                      //  options.UseQuartz();
-                  })
-                  // Register the OpenIddict server components.
-                  .AddServer(options =>
-                  {
-                      options.RegisterScopes("read", "write", OpenIddictConstants.Scopes.OfflineAccess);
-                      // Enable the token endpoint.
-                      options.SetTokenEndpointUris("security/oauth/token");
+            .AddServer(options =>
+            {
+                options.SetTokenEndpointUris("/security/oauth/token");
 
-                      // Enable the client credentials flow.
-                      options.AllowClientCredentialsFlow()
-                             .AllowPasswordFlow()
-                                .AllowRefreshTokenFlow();
+                options.AllowPasswordFlow();
+                options.AllowClientCredentialsFlow();
+                options.AllowRefreshTokenFlow();
 
-                      options.AllowPasswordFlow()
-                                .AllowRefreshTokenFlow();
+                options.RegisterScopes(
+                    OpenIddictConstants.Scopes.OpenId,
+                    OpenIddictConstants.Scopes.Profile,
+                    OpenIddictConstants.Scopes.OfflineAccess,
+                    "read", "write"
+                );
 
-                      // Register the signing and encryption credentials.
-                      options.AddDevelopmentEncryptionCertificate()
-                             .AddDevelopmentSigningCertificate();
+                options.AddDevelopmentEncryptionCertificate()
+                       .AddDevelopmentSigningCertificate();
 
-                      // Register the ASP.NET Core host and configure the ASP.NET Core-specific options.
-                      options.UseAspNetCore()
-                              .DisableTransportSecurityRequirement()
-                             .EnableTokenEndpointPassthrough();
+                options.SetAccessTokenLifetime(TimeSpan.FromHours(24));
+                options.SetRefreshTokenLifetime(TimeSpan.FromDays(30));
 
-                      options.SetRefreshTokenLifetime(TimeSpan.FromDays(30));
-                      options.SetAccessTokenLifetime(TimeSpan.FromHours(24));
-                  })
-                  // Register the OpenIddict validation components.
-                  .AddValidation(options =>
-                  {
-                      // Import the configuration from the local OpenIddict server instance.
-                      options.UseLocalServer();
+                options.UseAspNetCore()
+                       .EnableTokenEndpointPassthrough()
+                       .DisableTransportSecurityRequirement(); 
+            })
 
-                      // Register the ASP.NET Core host.
-                      options.UseAspNetCore();
-                  });
+            .AddValidation(options =>
+            {
+                options.UseLocalServer();
+                options.UseAspNetCore();
+            });
+
         return services;
     }
 }
