@@ -14,6 +14,7 @@ public static class Register
     public static IServiceCollection AddInfrastructureLayer(
         this IServiceCollection services)
     {
+        services.AddScoped(typeof(UnitOfWork<>));
         services.AddScoped<IMainRepository, MainRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork<MainDbContext>>();
 
@@ -48,9 +49,17 @@ public static class Register
             options.User.AllowedUserNameCharacters =
                 "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.@+";
             options.User.RequireUniqueEmail = true;
+
+            options.SignIn.RequireConfirmedEmail = true;
+            options.SignIn.RequireConfirmedPhoneNumber = true;
+
+            options.Tokens.EmailConfirmationTokenProvider = TokenOptions.DefaultEmailProvider;
+            options.Tokens.ChangePhoneNumberTokenProvider = TokenOptions.DefaultPhoneProvider;
         })
         .AddRoles<AppRole>()
-        .AddEntityFrameworkStores<MainDbContext>();
+        .AddEntityFrameworkStores<MainDbContext>()
+        .AddTokenProvider<EmailTokenProvider<User>>(TokenOptions.DefaultEmailProvider)
+        .AddTokenProvider<PhoneNumberTokenProvider<User>>(TokenOptions.DefaultPhoneProvider);
 
         return services;
     }

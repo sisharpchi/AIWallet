@@ -26,7 +26,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\AIWallet.Application\AIWallet.Application.csproj" />
+    <ProjectReference Include="..\AIWallet.Contract\AIWallet.Contract.csproj" />
     <ProjectReference Include="..\AIWallet.Infrastructure\AIWallet.Infrastructure.csproj" />
+    <ProjectReference Include="..\AIWallet.Shared\AIWallet.Shared.csproj" />
   </ItemGroup>
 
 </Project>

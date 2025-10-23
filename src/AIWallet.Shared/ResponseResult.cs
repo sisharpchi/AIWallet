@@ -28,6 +28,7 @@ public record ResponseResult<T> : ResponseResult
     public new static ResponseResult<T> CreateError(string error, int errorCode) => new() { Error = error, ErrorCode = errorCode };
     public new static ResponseResult<T> CreateError(string error) => new() { Error = error };
 }
+
 public record ResponseResult<T, TError> : ResponseResult
 {
     [MemberNotNullWhen(true, nameof(Value))]

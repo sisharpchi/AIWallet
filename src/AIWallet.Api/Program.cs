@@ -1,9 +1,7 @@
-using AIWallet.Infrastructure;
 using AIWallet.Api.Extensions;
 using AIWallet.Api.HostedServices;
-using Microsoft.EntityFrameworkCore;
-using AIWallet.Core.Entities.OpenId;
-using AIWallet.Api.Services;
+using AIWallet.Application;
+using AIWallet.Infrastructure;
 using Serilog;
 
 namespace AIWallet.Api
@@ -29,6 +27,7 @@ namespace AIWallet.Api
             builder.Services.AddMainDatabase(builder.Configuration);
 
             builder.Services.AddInfrastructureLayer();
+            builder.Services.AddApplicationLayer();
 
             builder.Services.RegisterOpenIddict();
 

@@ -8,9 +8,15 @@
 
   <ItemGroup>
     <Folder Include="Attribute\" />
-    <Folder Include="Dto\Auth\" />
-    <Folder Include="Service\" />
-    <Folder Include="Validation\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="11.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AIWallet.Core\AIWallet.Core.csproj" />
+    <ProjectReference Include="..\AIWallet.Shared\AIWallet.Shared.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,5 +1,4 @@
 ﻿using AIWallet.Core.Entities;
-using AIWallet.Core.Entities.OpenId;
 using AIWallet.Core.Persistence;
 using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Authentication;
@@ -10,12 +9,11 @@ using Microsoft.IdentityModel.Tokens;
 using OpenIddict.Abstractions;
 using OpenIddict.Server.AspNetCore;
 using System.Security.Claims;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 
 namespace AIWallet.Api.Controllers;
 
-[Route("/security/oauth")]
+[Route("api/security/oauth")]
 [ApiController]
 public class OAuthAuthorizationController : ControllerBase
 {
@@ -65,17 +63,17 @@ public class OAuthAuthorizationController : ControllerBase
         }
         else if (request.IsPasswordGrantType())
         {
-            var user = await _userManager.Users.FirstOrDefaultAsync(x => x.PhoneNumber == request.Username);
+            var user = await _userManager.Users.FirstOrDefaultAsync(x => x.UserName == request.Username);
             if (user == null)
             {
                 return Unauthorized(new OpenIddictResponse
                 {
                     Error = Errors.InvalidGrant,
-                    ErrorDescription = "User not found."
+                    ErrorDescription = "User unauthorized."
                 });
             }
 
-            if (!await _userManager.CheckPasswordAsync(user, request.Password))
+            if (!await _userManager.CheckPasswordAsync(user, request.Password!))
             {
                 return Unauthorized(new OpenIddictResponse
                 {
