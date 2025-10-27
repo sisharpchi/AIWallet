@@ -64,14 +64,14 @@ public class AuthService : IAuthService
         }
 
         await _mainRepository.UnitOfWork.CommitAsync();
-        await SendPhoneConfirmation(user);
+        await SendEmailConfirmation(user);
 
         return ResponseResult.CreateSuccess();
     }
 
     public async Task<ResponseResult> ConfirmEmail(ConfirmPhoneOrEmailDto dto)
     {
-        var user = await _userManager.FindByNameAsync(dto.Username);
+        var user = await _userManager.FindByEmailAsync(dto.Email);
         if (user == null)
             return ResponseResult.CreateError("User was not found", ErrorConstant.UserNotFound);
 
@@ -87,7 +87,7 @@ public class AuthService : IAuthService
 
     public async Task<ResponseResult> ConfirmPhone(ConfirmPhoneOrEmailDto dto)
     {
-        var user = await _userManager.FindByNameAsync(dto.Username);
+        var user = await _userManager.FindByEmailAsync(dto.Email);
         if (user == null)
             return ResponseResult.CreateError("User was not found", ErrorConstant.UserNotFound);
 
@@ -105,13 +105,13 @@ public class AuthService : IAuthService
 
     private async Task SendPhoneConfirmation(User user)
     {
-        var token = await _userManager.GenerateChangePhoneNumberTokenAsync(user, user.PhoneNumber!);
-        await _smsService.SendAsync(user.PhoneNumber!, token);
+        var code = await _userManager.GenerateChangePhoneNumberTokenAsync(user, user.PhoneNumber!);
+        await _smsService.SendAsync(user.PhoneNumber!, code);
     }
 
     private async Task SendEmailConfirmation(User user)
     {
-        var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
-        await _emailService.SendConfirmationEmailAsync(user.Email!, token);
+        var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+        await _emailService.SendConfirmationEmailAsync(user.Email!, code);
     }
 }

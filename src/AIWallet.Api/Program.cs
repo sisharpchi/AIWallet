@@ -1,6 +1,7 @@
 using AIWallet.Api.Extensions;
 using AIWallet.Api.HostedServices;
 using AIWallet.Application;
+using AIWallet.Application.Options;
 using AIWallet.Infrastructure;
 using Serilog;
 
@@ -25,13 +26,16 @@ namespace AIWallet.Api
             builder.Host.UseSerilog();
 
             builder.Services.AddMainDatabase(builder.Configuration);
-
+            builder.Services.AddEmailConfiguration(builder.Configuration);
             builder.Services.AddInfrastructureLayer();
             builder.Services.AddApplicationLayer();
 
             builder.Services.RegisterOpenIddict();
 
             builder.Services.AddHostedService<OpenIddictSeederService>();
+
+            builder.Services.Configure<PayPalOptions>(
+                builder.Configuration.GetSection("PayPalOptions"));
 
             var app = builder.Build();
 

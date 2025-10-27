@@ -22,15 +22,15 @@ public class AuthController : ControllerBase
         return result.Success ? Ok(result) : BadRequest(result);
     }
 
-    [HttpPost("confirm-email")]
-    public async Task<IActionResult> ConfirmEmail([FromBody] ConfirmPhoneOrEmailDto dto)
+    [HttpGet("confirm-email")]
+    public async Task<IActionResult> ConfirmEmail([FromQuery] ConfirmPhoneOrEmailDto dto)
     {
         var result = await _authService.ConfirmEmail(dto);
         return result.Success ? Ok(result) : BadRequest(result);
     }
 
     [HttpPost("confirm-phone")]
-    public async Task<IActionResult> ConfirmPhone([FromBody] ConfirmPhoneOrEmailDto dto)
+    public async Task<IActionResult> ConfirmPhone([FromQuery] ConfirmPhoneOrEmailDto dto)
     {
         var result = await _authService.ConfirmPhone(dto);
         return result.Success ? Ok(result) : BadRequest(result);

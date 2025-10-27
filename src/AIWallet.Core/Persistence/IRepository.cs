@@ -25,7 +25,7 @@ public interface IRepository : IDisposable
     /// <param name="selector">A projection function to apply to each element</param>
     /// <typeparam name="TEntity">Class that implements the <see cref="IEntity{TKey}"/> interface</typeparam>
     /// <returns>The sum of the projected values</returns>
-    Task<decimal> SumAsync<TEntity>(Expression<Func<TEntity, decimal>> selector, Expression<Func<TEntity, bool>> predicate = default)
+    Task<decimal> SumAsync<TEntity>(Expression<Func<TEntity, decimal>> selector, Expression<Func<TEntity, bool>> predicate = default!)
         where TEntity : class, IEntity<long>;
 
     /// <summary>

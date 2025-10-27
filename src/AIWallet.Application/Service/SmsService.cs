@@ -6,6 +6,6 @@ public class SmsService : ISmsService
 {
     public Task SendAsync(string phoneNumber, string token)
     {
-        throw new NotImplementedException();
+        return Task.CompletedTask;
     }
 }
